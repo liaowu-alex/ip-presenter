@@ -9,3 +9,9 @@ FastAPI 位于 `backend/app.py`，提供同源本地 API 并只挂载 `frontend/
 视频人物与项目专用实验没有包含在本次公开代码中。
 
 项目 JSON 包含图片 data URL、讲稿、知识卡、人物与背景。持久化在浏览器；“导出项目”用于跨浏览器迁移。后端收到用于问答的文本上下文，而不是完整图片像素。
+
+## 音色偏好
+
+`backend/qwen_voice.py` 提供候选音色和本机偏好，独立于项目资料及密钥。`GET /api/qwen/voices` 返回候选与已选值；`POST /api/qwen/voice` 接受 `{ "voice": "Serena" }`，沿用同源校验与 `X-IP-Presenter: 1` 请求头保护。偏好通过临时文件原子替换，无法读取或无效时使用 Tina。
+
+实时连接在启动时捕获音色并传给 Bridge；该连接下的独立朗读复用捕获值。偏好变更仅影响后续连接。`POST /api/qwen/speech` 可用可选 `voice` 字段指定一次预览的候选音色，不改写偏好；省略时读取已保存值。

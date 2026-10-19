@@ -15,7 +15,7 @@ function fixture(t,{microphoneStarts=[]}={}){
   class Socket {
     constructor(){this.readyState=0;this.bufferedAmount=0;this.sent=[];sockets.push(this);}
     send(data){this.sent.push(data);}
-    ready(answerMode){this.readyState=1;this.onopen();this.onmessage({data:JSON.stringify({type:'ready',answer_mode:answerMode})});}
+    ready(answerMode,voice){this.readyState=1;this.onopen();this.onmessage({data:JSON.stringify({type:'ready',answer_mode:answerMode,voice})});}
     close(){this.readyState=3;this.onclose?.();}
   }
   class Microphone {
@@ -122,4 +122,14 @@ test('an unknown current response still receives a rejected tool result',async t
   const result=JSON.parse(current.socket.sent.at(-1));
   assert.equal(result.call_id,'unknown-tool');assert.equal(result.result.ok,false);assert.equal(result.continue,false);
   assert.equal(f.session.running,true);
+});
+
+
+test('voice indicator follows server handshake and ignores an ended socket',async t=>{
+  const f=fixture(t),voices=[];f.session.cb.onVoice=voice=>voices.push(voice);
+  const first=await f.connect();await first.pending;
+  assert.deepEqual(voices,['Tina']);f.session.stop();
+  const pending=f.session.start();await tick();f.sockets.at(-1).ready('auto','Serena');await pending;
+  first.socket.onmessage({data:JSON.stringify({type:'ready',voice:'Maia'})});
+  assert.deepEqual(voices,['Tina','Serena']);
 });

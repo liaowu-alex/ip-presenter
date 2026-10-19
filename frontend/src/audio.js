@@ -1,4 +1,4 @@
-import {PcmPlaybackClock} from './pcm-playback-clock.js?v=public-core-2';
+import {PcmPlaybackClock} from './pcm-playback-clock.js?v=public-core-3';
 export const abortError=()=>new DOMException('已取消','AbortError');
 // Broad spectral balance supplies a conservative rounded/wide tendency.
 // It does not identify phonemes or infer mouth shapes from transcript timing.

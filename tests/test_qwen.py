@@ -93,6 +93,28 @@ def test_blank_key_reuses_saved_secret_without_returning_it(setup):
     assert qwen.load_config()['api_key'] == KEY
 
 
+def test_selected_voice_reaches_connection_check_and_new_live_sessions(setup):
+    from backend.qwen_voice import save_voice
+    client, connections = setup
+    save_voice('Serena')
+    response = client.post('/api/qwen/config', json=CONFIG, headers=HEADERS)
+    assert response.status_code == 200
+    assert response.json()['voice'] == connections[0].sent[0]['session']['voice'] == 'Serena'
+    with client.websocket_connect('/api/qwen/realtime', headers={'origin': 'http://testserver'}) as ws:
+        ws.send_json({'type': 'init', 'context': CONTEXT})
+        assert ws.receive_json()['voice'] == 'Serena'
+        assert connections[-1].sent[0]['session']['voice'] == 'Serena'
+        ws.close()
+        assert ws.receive()['type'] == 'websocket.close'
+    save_voice('Maia')
+    with client.websocket_connect('/api/qwen/realtime', headers={'origin': 'http://testserver'}) as ws:
+        ws.send_json({'type': 'init', 'context': CONTEXT})
+        assert ws.receive_json()['voice'] == 'Maia'
+        assert connections[-1].sent[0]['session']['voice'] == 'Maia'
+        ws.close()
+        assert ws.receive()['type'] == 'websocket.close'
+
+
 def test_invalid_config_and_provider_errors_never_echo_secret(setup, monkeypatch):
     client, _ = setup
     response = client.post('/api/qwen/config', json={**CONFIG, 'api_key': {'secret': KEY}}, headers=HEADERS)

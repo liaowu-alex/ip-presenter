@@ -1,5 +1,5 @@
-import {ContinuousMicrophone,BrowserVoiceInput,recognitionVocabulary} from './voice-input.js?v=public-core-2';
-import {VoiceDialogue} from './voice-dialogue.js?v=public-core-2';
+import {ContinuousMicrophone,BrowserVoiceInput,recognitionVocabulary} from './voice-input.js?v=public-core-3';
+import {VoiceDialogue} from './voice-dialogue.js?v=public-core-3';
 /** Owns microphone lifetime and ordered transcription independently from cancelled answers. */
 export class VoiceSession {
   constructor(runtime,{onState=()=>{},onEnabled=()=>{},onLevel=()=>{},onHeard=()=>{},online=()=>false}={}){

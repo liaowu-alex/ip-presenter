@@ -1,4 +1,4 @@
-import {splitSentences} from './core.js?v=public-core-2';
+import {splitSentences} from './core.js?v=public-core-3';
 
 /** One score for live narration and recorded audio. Library-only images are
  * never lecture pages; slideIndex stays in project coordinates for bookmarks. */

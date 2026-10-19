@@ -1,6 +1,6 @@
-import {clone,clamp,freshView,focusTransform} from './core.js?v=public-core-2';
-import {abortError} from './audio.js?v=public-core-2';
-import {Avatar} from './avatar.js?v=public-core-2';
+import {clone,clamp,freshView,focusTransform} from './core.js?v=public-core-3';
+import {abortError} from './audio.js?v=public-core-3';
+import {Avatar} from './avatar.js?v=public-core-3';
 export class Stage {
   constructor(element,onManual=()=>{}){this.el=element;this.onManual=onManual;this.view=null;this.animations=[];this.project=null;
     element.innerHTML=`<div class="scene-glow"></div><div class="scene-label"><span class="live-dot"></span><span data-stage-label>演讲预览</span></div><div class="material-space"><div class="material-frame main-frame" data-slot="main"><img alt="演示图片" draggable="false"></div><div class="material-frame second-frame" data-slot="secondary"><img alt="对比图片" draggable="false"></div></div><div class="character"><img class="character-image" alt="你上传的IP形象" draggable="false" hidden><div class="character-empty"><div class="ip-mark">IP</div><strong>你的形象，站在这里。</strong><span>上传一张定稿图片即可开始</span><small>不要求建模 · 当前为占位</small></div><div class="character-state"><span class="voice-bars"><i></i><i></i><i></i><i></i></span><span data-char-state>待机</span></div></div><div class="scene-caption" hidden></div><div class="scene-footnote">调试背景 · 非视觉定稿</div>`;

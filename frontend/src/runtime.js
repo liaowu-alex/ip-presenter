@@ -1,6 +1,6 @@
-import {clone,Epoch,freshView,commandRoute,ruleAnswer,validateActions,modelContext} from './core.js?v=public-core-2';
-import {SpeechPlayer,events,sleep,abortError} from './audio.js?v=public-core-2';
-import {lecturePlan} from './lecture-plan.js?v=public-core-2';
+import {clone,Epoch,freshView,commandRoute,ruleAnswer,validateActions,modelContext} from './core.js?v=public-core-3';
+import {SpeechPlayer,events,sleep,abortError} from './audio.js?v=public-core-3';
+import {lecturePlan} from './lecture-plan.js?v=public-core-3';
 export class Runtime {
   constructor(project,stage,ui){this.project=project;this.stage=stage;this.ui=ui;this.epoch=new Epoch();this.audio=new SpeechPlayer(()=>{},frame=>{this.stage.setSpeech?.(frame);this.ui.audioFrame?.(frame);},event=>this.stage.setPcmPlayback?.(event));this.audio.pcmPreparation=options=>this.preparePcm(options);this.view=freshView(project.slides[0].id);this.bookmark=null;this.main=false;this.position={slide:0,sentence:0};this.status='idle';this.history=[];this.questions=[];this.activeQuestionId=null;this.questionSequence=0;this.deliverySequence=0;this.humanControl=false;this.log=[];this.caption='';this.metric=null;this.settings={mode:'demo',audio:'system',voice:'',outside:false,hardTimeout:8};}
   // Called lazily for every PCM utterance, so a scene can prepare its current

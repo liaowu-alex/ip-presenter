@@ -1,4 +1,4 @@
-import {commandRoute,clone} from './core.js?v=public-core-2';
+import {commandRoute,clone} from './core.js?v=public-core-3';
 /** Conservative fast path; uncertain natural language is delegated to the model or clarified aloud. */
 export function localVoiceIntent(text,rt,awaiting=null){
   const q=text.replace(/[，。！？!?、\s]/g,'').replace(/(?:吧|好吗|好嘛)$/,'');

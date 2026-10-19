@@ -465,5 +465,8 @@ app.include_router(recordings_router)
 from backend.qwen_speech import router as qwen_speech_router
 app.include_router(qwen_speech_router)
 
+from backend.qwen_voice import router as voice_router
+app.include_router(voice_router)
+
 # Mount ONLY the public frontend directory. Never serve the repository root or .env.
 app.mount('/',StaticFiles(directory=ROOT/'frontend',html=True),name='frontend')

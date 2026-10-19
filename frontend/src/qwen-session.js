@@ -1,7 +1,7 @@
-import {clone,modelContext,validateActions} from './core.js?v=public-core-2';
-import {abortError} from './audio.js?v=public-core-2';
-import {ContinuousMicrophone} from './voice-input.js?v=public-core-2';
-import {ManualListening} from './manual-listening.js?v=public-core-2';
+import {clone,modelContext,validateActions} from './core.js?v=public-core-3';
+import {abortError} from './audio.js?v=public-core-3';
+import {ContinuousMicrophone} from './voice-input.js?v=public-core-3';
+import {ManualListening} from './manual-listening.js?v=public-core-3';
 
 export function pcm16(samples){
   const bytes=new Uint8Array(samples.length*2),view=new DataView(bytes.buffer);
@@ -76,7 +76,7 @@ export class QwenSession {
           if(!this.running||token!==this.token)return;
           try{
             const packet=JSON.parse(data);
-            if(packet.type==='ready'){if((this.manualAnswers||this.switchAnswers)&&packet.answer_mode!==answerMode)throw Error('本机服务尚未启用当前对话模式，请重启本机服务。');clearTimeout(timer);this.connectionReject=null;resolve();}
+            if(packet.type==='ready'){if((this.manualAnswers||this.switchAnswers)&&packet.answer_mode!==answerMode)throw Error('本机服务尚未启用当前对话模式，请重启本机服务。');clearTimeout(timer);this.connectionReject=null;this.cb.onVoice?.(packet.voice||'Tina');resolve();}
             else if(packet.type==='floor')this.floorEvent(packet);
             else if(packet.type==='interaction')this.interactionEvent(packet);
             else if(packet.type==='error')throw Error(packet.message||'千问连接中断。');

@@ -1,4 +1,4 @@
-import {SpeechGate} from './voice-input.js?v=public-core-2';
+import {SpeechGate} from './voice-input.js?v=public-core-3';
 
 /** Segment all room speech, not speaker identities. Commits do not request replies. */
 export class ManualListening {

@@ -1,12 +1,12 @@
-import {clone,clamp,validateProject,freshView} from './core.js?v=public-core-2';
-import {makeDemo} from './demo.js?v=public-core-2';
-import {installDemoAvatar} from './demo-avatar.js?v=public-core-2';
-import {Stage} from './stage.js?v=public-core-2';
-import {Runtime} from './runtime.js?v=public-core-2';
-import {Recorder} from './audio.js?v=public-core-2';
-import {VoiceSession} from './voice-session.js?v=public-core-2';
-import {QwenSession} from './qwen-session.js?v=public-core-2';
-import {storage,download,loadImage} from './storage.js?v=public-core-2';
+import {clone,clamp,validateProject,freshView} from './core.js?v=public-core-3';
+import {makeDemo} from './demo.js?v=public-core-3';
+import {installDemoAvatar} from './demo-avatar.js?v=public-core-3';
+import {Stage} from './stage.js?v=public-core-3';
+import {Runtime} from './runtime.js?v=public-core-3';
+import {Recorder} from './audio.js?v=public-core-3';
+import {VoiceSession} from './voice-session.js?v=public-core-3';
+import {QwenSession} from './qwen-session.js?v=public-core-3';
+import {storage,download,loadImage} from './storage.js?v=public-core-3';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -21,10 +21,11 @@ async function boot(){
   const channel=typeof BroadcastChannel==='function'&&location.protocol!=='file:'?new BroadcastChannel('ip-presenter-'+channelName):null;let mirrorEpoch=new AbortController(),revision=0,motionSequence=0,lastMotionSequence=-1,motionWatchdog;
   const stage=new Stage($('#stage'),phase=>{if(audience)return;if(phase==='begin')runtime.cancel('paused');else{runtime.view=stage.snapshot();runtime.emit();}});
   await stage.restore(freshView(project.slides[0].id),project);
+  let selectedQwenVoice='Tina',activeQwenVoice='',voiceChoicesReady=false,voiceSaving=false;
   const ui={
     audioFrame(frame){if(!audience)channel?.postMessage({type:'audio-frame',sequence:++motionSequence,frame});},
     hearing(value){if(!audience)channel?.postMessage({type:'hearing',value});},
-    update(rt){stage.setStatus(rt.status,rt.caption);$('#status-label').textContent=labels[rt.status]||rt.status;$('#audio-label').textContent=rt.settings.audio==='qwen'?'千问固定音色 · Tina':rt.settings.audio==='silent'?'仅字幕，没有声音':rt.settings.audio==='cloud'?(service?.runtime==='local'?'本机中文声音 · 婷婷':'在线合成 · 固定音色'):'浏览器系统声音';$('#zoom-value').textContent=Math.round((rt.view?.main.scale||1)*100)+'%';$('#bookmark-status').textContent=rt.bookmark?`已保留第 ${rt.bookmark.slide+1} 页，第 ${rt.bookmark.sentence+1} 句`:rt.main?`主讲 · 第 ${rt.position.slide+1} 页，第 ${rt.position.sentence+1} 句`:'尚无主讲书签';$('#metric').textContent=rt.metric?`首段声音（客户端）：${(rt.metric/1000).toFixed(2)} s`:'首段声音：尚无测量';
+    update(rt){stage.setStatus(rt.status,rt.caption);$('#status-label').textContent=labels[rt.status]||rt.status;$('#audio-label').textContent=rt.settings.audio==='qwen'?'千问 · '+(activeQwenVoice||selectedQwenVoice):rt.settings.audio==='silent'?'仅字幕，没有声音':rt.settings.audio==='cloud'?(service?.runtime==='local'?'本机中文声音 · 婷婷':'在线合成 · 固定音色'):'浏览器系统声音';$('#zoom-value').textContent=Math.round((rt.view?.main.scale||1)*100)+'%';$('#bookmark-status').textContent=rt.bookmark?`已保留第 ${rt.bookmark.slide+1} 页，第 ${rt.bookmark.sentence+1} 句`:rt.main?`主讲 · 第 ${rt.position.slide+1} 页，第 ${rt.position.sentence+1} 句`:'尚无主讲书签';$('#metric').textContent=rt.metric?`首段声音（客户端）：${(rt.metric/1000).toFixed(2)} s`:'首段声音：尚无测量';
       const selected=rt.view?.main.imageId;for(const b of document.querySelectorAll('.slide-item'))b.classList.toggle('active',b.dataset.id===selected);
       if(editingSlide!==selected){editingSlide=selected;refreshScript();}
       $('#logs').replaceChildren(...rt.log.slice(0,30).map(row=>{const d=document.createElement('div');d.className='log-row';d.textContent=`${row.time} [${row.type}] ${row.text}`;return d;}));
@@ -41,18 +42,20 @@ async function boot(){
   let qwenConfig=null,voiceStarting=false;
   const voiceCallbacks={
     online:()=>runtime.settings.mode==='online',
+    onVoice:voice=>{activeQwenVoice=voice;runtime.emit();},
     onState:text=>{for(const el of document.querySelectorAll('[data-voice-status]'))el.textContent=text;},
     onLevel:level=>{$('#mic-level').style.width=Math.min(100,level*1200)+'%';},
     onHeard:text=>{$('#last-heard').textContent='听到：'+text;},
-    onEnabled:active=>{if(!active)$('#mic-level').style.width='0';document.body.classList.toggle('voice-active',active);$('#voice-start').disabled=active;$('#voice-stop').hidden=!active;$('#voice-engine').disabled=active;$('#record').disabled=active;$('#qwen-open').disabled=active;$('#answer-mode').value=runtime.settings.mode;$('#audio-mode').value=runtime.settings.audio;if(!active&&$('#voice-engine').value==='qwen'){$('#mode-badge').textContent='千问 · 待开启';$('#footer-mode').textContent='千问语音 · 未开启麦克风';}updateVoiceReadiness();}
+    onEnabled:active=>{if(!active)activeQwenVoice='';if(!active)$('#mic-level').style.width='0';document.body.classList.toggle('voice-active',active);$('#voice-start').disabled=active;$('#voice-stop').hidden=!active;$('#voice-engine').disabled=active;$('#record').disabled=active;$('#qwen-open').disabled=active;$('#answer-mode').value=runtime.settings.mode;$('#audio-mode').value=runtime.settings.audio;if(!active&&$('#voice-engine').value==='qwen'){$('#mode-badge').textContent='千问 · 待开启';$('#footer-mode').textContent='千问语音 · 未开启麦克风';}updateVoiceReadiness();}
   };
   let voiceSession=new VoiceSession(runtime,voiceCallbacks);
   function updateVoiceReadiness(){
     const engine=$('#voice-engine').value;
+    $('#qwen-voice').disabled=!voiceChoicesReady||voiceSaving||voiceStarting||voiceSession.running;
     $('#qwen-open').hidden=engine!=='qwen';
     if(engine==='qwen'){
       $('#voice-readiness').textContent=qwenConfig?.configured?'千问密钥已保存。开启后持续语音交流，音频和审核资料将发送至千问。':'先点“配置千问”，填写你刚创建的密钥。完成一次配置后就可以直接说话。';
-      $('#voice-start').disabled=voiceStarting||voiceSession.running||!qwenConfig?.configured;
+      $('#voice-start').disabled=voiceSaving||voiceStarting||voiceSession.running||!qwenConfig?.configured;
       return;
     }
     const missing=[!service?.asr&&'语音识别',!service?.llm&&'语言模型',!service?.tts&&'固定音色'].filter(Boolean);
@@ -77,7 +80,7 @@ async function boot(){
   $('#voice-engine').onchange=chooseVoiceEngine;
   const voiceConsent=new Set();
   $('#voice-start').onclick=async()=>{
-    if(voiceStarting||voiceSession.running)return;
+    if(voiceSaving||voiceStarting||voiceSession.running)return;
     const engine=$('#voice-engine').value;
     await runtime.audio.unlock();
     if(engine==='qwen'&&!qwenConfig?.configured){$('#qwen-open').click();return;}
@@ -90,7 +93,7 @@ async function boot(){
     }else if(runtime.settings.audio==='silent'){runtime.settings.audio='system';$('#audio-mode').value='system';}
     try{
       voiceStarting=true;voiceSession=engine==='qwen'?new QwenSession(runtime,voiceCallbacks):new VoiceSession(runtime,voiceCallbacks);
-      $('#voice-start').disabled=true;
+      updateVoiceReadiness();
       if(engine==='server'&&service.runtime==='local'){
         $('#voice-readiness').textContent='正在唤醒本机模型，首次启动请稍候…';
         const response=await fetch('/api/warmup',{method:'POST',headers:{'X-IP-Presenter':'1'},signal:AbortSignal.timeout(65000)});
@@ -130,7 +133,33 @@ async function boot(){
     const r=await fetch('/api/qwen/forget',{method:'POST',headers:{'X-IP-Presenter':'1'}});if(!r.ok)return toast('未能清除密钥，请重试。','error');
     qwenConfig=await r.json();$('#qwen-key').value='';$('#qwen-key').required=true;$('#qwen-forget').hidden=true;$('#qwen-result').textContent='本机已清除密钥。';updateVoiceReadiness();
   };
-  loadQwenConfig();
+  async function loadQwenVoices(){
+    if(location.protocol==='file:')return;
+    try{
+      const response=await fetch('/api/qwen/voices',{signal:AbortSignal.timeout(5000)});
+      if(!response.ok)throw Error('暂时无法读取音色，请刷新后重试。');
+      const data=await response.json();
+      $('#qwen-voice').replaceChildren(...data.voices.map(voice=>{const option=document.createElement('option');option.value=voice.id;option.textContent=voice.label;return option;}));
+      selectedQwenVoice=data.selected;$('#qwen-voice').value=data.selected;voiceChoicesReady=true;
+      $('#qwen-voice-status').textContent='音色保存在本机；结束当前会话后可更换。';
+      $('#audio-mode option[value="qwen"]').textContent='千问 · '+selectedQwenVoice;runtime.emit();
+    }catch(error){$('#qwen-voice-status').textContent=error.message;}
+    updateVoiceReadiness();
+  }
+  $('#qwen-voice').onchange=async()=>{
+    if(voiceSaving||voiceStarting||voiceSession.running){$('#qwen-voice').value=selectedQwenVoice;return;}
+    const voice=$('#qwen-voice').value;voiceSaving=true;updateVoiceReadiness();
+    $('#qwen-voice-status').textContent='正在保存音色…';
+    try{
+      const response=await fetch('/api/qwen/voice',{method:'POST',headers:{'Content-Type':'application/json','X-IP-Presenter':'1'},body:JSON.stringify({voice}),signal:AbortSignal.timeout(5000)});
+      const data=await response.json();if(!response.ok)throw Error(data.detail||'音色未保存，请重试。');
+      selectedQwenVoice=data.selected;$('#qwen-voice').value=selectedQwenVoice;
+      $('#audio-mode option[value="qwen"]').textContent='千问 · '+selectedQwenVoice;
+      $('#qwen-voice-status').textContent='已保存，将用于下一次千问会话。';runtime.emit();
+    }catch(error){$('#qwen-voice').value=selectedQwenVoice;$('#qwen-voice-status').textContent=error.message;}
+    finally{voiceSaving=false;updateVoiceReadiness();}
+  };
+  loadQwenConfig();loadQwenVoices();
   $('#voice-stop').onclick=$('#present-voice-stop').onclick=()=>voiceSession.stop();
   // Exposes read-only debug snapshots, never credentials. Useful for repeatable UI testing.
   window.ipPresenter={snapshot:()=>({status:runtime.status,view:clone(runtime.view),character:clone(project.character),bookmark:clone(runtime.bookmark),epoch:runtime.epoch.number,questions:clone(runtime.questions),activeQuestionId:runtime.activeQuestionId,voiceActive:voiceSession.running,voiceAwaiting:clone(voiceSession.dialogue.awaiting),metric:runtime.metric,log:clone(runtime.log)}),version:'0.6.0'};

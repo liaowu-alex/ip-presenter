@@ -23,12 +23,14 @@ from .qwen_playback import PlaybackLedger
 from .qwen_floor import ManualFloor
 from .qwen_interaction import AutoInteraction
 
+from backend.qwen_voice import DEFAULT_VOICE, selected_voice
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / '.runtime' / 'qwen.json'
 # Use the exact snapshot granted to the project's API key. Alias permissions
 # are evaluated separately by the provider, even for the same model family.
 MODEL = 'qwen3.5-omni-plus-realtime-2026-03-15'
-VOICE = 'Tina'
+VOICE = DEFAULT_VOICE
 REGIONS = {'beijing': 'cn-beijing', 'singapore': 'ap-southeast-1'}
 router = APIRouter(prefix='/api/qwen')
 logger = logging.getLogger('uvicorn.error')
@@ -79,7 +81,7 @@ def validate_config(data, previous=None):
 
 def public_config(data):
     return {'configured': bool(data), 'workspace': data['workspace'] if data else '',
-            'region': data['region'] if data else 'beijing', 'model': MODEL, 'voice': VOICE}
+            'region': data['region'] if data else 'beijing', 'model': MODEL, 'voice': selected_voice()}
 
 
 def save_config(data):
@@ -211,8 +213,8 @@ def instructions(context, outside=False):
     return SYSTEM + json.dumps(context, ensure_ascii=False, separators=(',', ':')) + '\n' + boundary
 
 
-def session_config(prompt, silence=700, *, tools=None, manual=False):
-    return {'modalities': ['text', 'audio'], 'voice': VOICE, 'instructions': prompt,
+def session_config(prompt, silence=700, *, tools=None, manual=False, voice=VOICE):
+    return {'modalities': ['text', 'audio'], 'voice': voice, 'instructions': prompt,
             'audio': {'input': {'format': {'type': 'pcm', 'sample_rate': 24000}},
                       'output': {'format': {'type': 'pcm', 'sample_rate': 24000}}},
             'input_audio_transcription': {'model': 'qwen3-asr-flash-realtime'},
@@ -220,7 +222,7 @@ def session_config(prompt, silence=700, *, tools=None, manual=False):
             'enable_search': False, 'tools': TOOLS if tools is None else tools, 'temperature': 0.7, 'max_tokens': 2000}
 
 
-async def configure(upstream, prompt, silence=700, *, tools=None, manual=False):
+async def configure(upstream, prompt, silence=700, *, tools=None, manual=False, voice=VOICE):
     phase = 'session.created'
     try:
         async with asyncio.timeout(15):
@@ -233,7 +235,7 @@ async def configure(upstream, prompt, silence=700, *, tools=None, manual=False):
                 if received.get('type') == 'session.created':
                     break
             phase = 'session.updated'
-            await upstream.send(json.dumps(event('session.update', session=session_config(prompt, silence, tools=tools, manual=manual)), ensure_ascii=False))
+            await upstream.send(json.dumps(event('session.update', session=session_config(prompt, silence, tools=tools, manual=manual, voice=voice)), ensure_ascii=False))
             while True:
                 received = json.loads(await upstream.recv())
                 failure = provider_error(received)
@@ -263,7 +265,7 @@ async def set_config(request: Request):
         raise HTTPException(400, '请检查密钥、业务空间 ID 和地域；未保存这次输入。') from None
     try:
         async with connect_upstream(data) as upstream:
-            await configure(upstream, '连接检查：保持安静，不生成回复。')
+            await configure(upstream, '连接检查：保持安静，不生成回复。', voice=selected_voice())
     except Exception as error:
         logger.warning('Qwen connection check failed: %s', diagnostic(error, data['api_key']))
         raise HTTPException(502, str(error) if isinstance(error, ProviderError) else safe_error(error)) from None
@@ -287,8 +289,9 @@ def narration_prompt(text):
 
 
 class Bridge:
-    def __init__(self, upstream, client, prompt, *, narration_factory=None, tools=None, manual=False, auto_switch=False):
+    def __init__(self, upstream, client, prompt, *, narration_factory=None, tools=None, manual=False, auto_switch=False, voice=VOICE):
         self.upstream, self.client, self.prompt = upstream, client, prompt
+        self.voice = voice
         self.tools = list(TOOLS if tools is None else tools)
         self.active = None
         self.active_responses = set()
@@ -332,13 +335,13 @@ class Bridge:
         # temporary read-aloud system role. Input continues on its own socket.
         try:
             async with self.narration_factory() as upstream:
-                await configure(upstream, narration_prompt(text), tools=[])
-                child = Bridge(upstream, self.client, self.prompt)
+                await configure(upstream, narration_prompt(text), tools=[], voice=self.voice)
+                child = Bridge(upstream, self.client, self.prompt, voice=self.voice)
                 child.playback = self.playback
                 child.narration = request_id
                 await self.client.send_json({'type': 'event', 'event': {
                     'type': 'playback.narration.session', 'request_id': request_id,
-                    'isolated_from_dialogue': True, 'model': MODEL, 'voice': VOICE},
+                    'isolated_from_dialogue': True, 'model': MODEL, 'voice': self.voice},
                     'request_id': request_id, 'cancelled': False})
                 await child.create_response()
                 await child.from_upstream(single_response=True)
@@ -700,9 +703,10 @@ def install(app, context_model):
                            '只回应最新输入，不补答之前被跳过或已由作者回答的问题。不要为简单问题先查询界面状态；'
                            '只在当前回答确实需要时调图或预约表情，不要反复开场。')
             async with connect_upstream(config) as upstream:
-                await configure(upstream, prompt, silence, tools=tools, manual=manual)
-                await client.send_json({'type': 'ready', 'model': MODEL, 'voice': VOICE, 'sample_rate': 24000, 'answer_mode': 'manual' if manual else 'auto-switch' if auto_switch else 'auto'})
-                bridge = Bridge(upstream, client, prompt, narration_factory=lambda: connect_upstream(config), tools=tools, manual=manual, auto_switch=auto_switch)
+                voice = selected_voice()
+                await configure(upstream, prompt, silence, tools=tools, manual=manual, voice=voice)
+                await client.send_json({'type': 'ready', 'model': MODEL, 'voice': voice, 'sample_rate': 24000, 'answer_mode': 'manual' if manual else 'auto-switch' if auto_switch else 'auto'})
+                bridge = Bridge(upstream, client, prompt, narration_factory=lambda: connect_upstream(config), tools=tools, manual=manual, auto_switch=auto_switch, voice=voice)
                 tasks = [asyncio.create_task(bridge.from_client()), asyncio.create_task(bridge.from_upstream())]
                 done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
                 for task in done:

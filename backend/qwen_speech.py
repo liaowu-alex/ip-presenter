@@ -7,19 +7,22 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from backend import qwen_realtime as qwen
+from backend.qwen_voice import selected_voice, check_voice
 
 router = APIRouter(prefix='/api/qwen')
 lock = asyncio.Lock()
 
 class Speech(BaseModel):
     text: str = Field(min_length=1, max_length=800)
+    voice: str | None = None
 
-async def synthesize(config, text):
+async def synthesize(config, text, voice=None):
+    voice = check_voice(selected_voice() if voice is None else voice)
     audio = bytearray()
     transcript = []
     async with asyncio.timeout(55):
         async with qwen.connect_upstream(config) as upstream:
-            await qwen.configure(upstream, qwen.narration_prompt(text), tools=[])
+            await qwen.configure(upstream, qwen.narration_prompt(text), tools=[], voice=voice)
             await upstream.send(json.dumps(qwen.event('response.create')))
             while True:
                 packet = json.loads(await upstream.recv())
@@ -49,13 +52,14 @@ async def speech(body: Speech):
         raise HTTPException(503, '请先在工作台配置千问。')
     if lock.locked():
         raise HTTPException(429, '正在生成上一段千问语音，请稍后再试。')
+    voice = check_voice(selected_voice() if body.voice is None else body.voice)
     async with lock:
         try:
-            audio, transcript = await synthesize(config, body.text)
+            audio, transcript = await synthesize(config, body.text, voice)
         except Exception as error:
             logging.getLogger('uvicorn.error').warning('Qwen speech failed: %s', qwen.diagnostic(error, config['api_key']))
             raise HTTPException(502, str(error) if isinstance(error, qwen.ProviderError) else qwen.safe_error(error)) from None
     return Response(audio, media_type='audio/pcm', headers={
         'X-Audio-Format': 'pcm_s16le_24000_mono', 'X-Voice-Provider': 'qwen',
-        'X-Voice-Model': qwen.MODEL, 'X-Voice-Name': qwen.VOICE,
+        'X-Voice-Model': qwen.MODEL, 'X-Voice-Name': voice,
         'X-Voice-Transcript': base64.b64encode(transcript.encode()).decode()})
