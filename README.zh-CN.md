@@ -4,7 +4,7 @@
 
 运行在本机的中文交互演讲工作台。导入自己的图片、讲稿和审核过的知识卡，在演讲中提问、打断、调图，再从书签继续讲解。
 
-![演讲中的提问、图表聚焦与书签恢复示意图](./overview.svg)
+[![演讲中的提问、图表聚焦与书签恢复示意图](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@fe63f45ee8e346a8703f056f95cc905227250ed3/overview.svg)](./overview.svg)
 
 前端使用原生 JavaScript，后端使用 FastAPI。默认提供独立绘制的几何机器人和通用图表演示；不包含原作者的个人设计、人物素材、录音或项目资料。
 

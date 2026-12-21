@@ -4,7 +4,7 @@ Let people ask questions as you present. Your avatar can pause, zoom in on a cha
 
 [pausewick.com](https://pausewick.com) · [Quick start](#quick-start) · [Chinese guide](README.zh-CN.md) · [Join Discord](https://discord.gg/6TPKEReJzC) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
 
-![The presenter pauses for a question and resumes the talk from a saved bookmark.](./overview.svg)
+[![The presenter pauses for a question and resumes the talk from a saved bookmark.](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@fe63f45ee8e346a8703f056f95cc905227250ed3/overview.svg)](./overview.svg)
 
 Control the script, images and answers on your computer while the audience sees a separate presentation window. The interface, demo and voice commands are in Chinese.
 
