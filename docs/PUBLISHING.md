@@ -1,11 +1,11 @@
 # 维护与发布
 
-公开仓库：[liaowu-boos/ip-presenter](https://github.com/liaowu-boos/ip-presenter)，默认分支为 `main`，已于 2026-10-09 首次发布。维护现有仓库时无需重新初始化 Git 或创建远程仓库。
+公开仓库：[liaowu-alex/ip-presenter](https://github.com/liaowu-alex/ip-presenter)，默认分支为 `main`，已于 2026-10-09 首次发布。维护现有仓库时无需重新初始化 Git 或创建远程仓库。
 
 ## 获取最新公开版
 
 ```bash
-git clone https://github.com/liaowu-boos/ip-presenter.git
+git clone https://github.com/liaowu-alex/ip-presenter.git
 cd ip-presenter
 ```
 
@@ -41,6 +41,6 @@ git diff --stat
 
 仅暂存本次已经审核的文件，检查 `git diff --cached`。维护者推送当前分支；外部贡献者通过自己的 fork 提交 Pull Request。提交前再次确认远端是目标仓库，且包含的历史没有私人内容。
 
-GitHub Actions 会在 push 和 Pull Request 时运行核心检查，不需要真实模型密钥。以[当前 Actions 结果](https://github.com/liaowu-boos/ip-presenter/actions)为准；历史通过记录不代表后续提交自动通过。
+GitHub Actions 会在 push 和 Pull Request 时运行核心检查，不需要真实模型密钥。以[当前 Actions 结果](https://github.com/liaowu-alex/ip-presenter/actions)为准；历史通过记录不代表后续提交自动通过。
 
 本地生成的 `直接预览.html`、运行目录和素材目录不提交。更新摘要写入 [CHANGELOG](../CHANGELOG.md)，验证范围写入 [验证记录](VALIDATION.md)。
