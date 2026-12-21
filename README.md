@@ -1,12 +1,22 @@
 # Pausewick
 
-Let people ask questions as you present. Your avatar can pause, zoom in on a chart, and answer. You can take over at any time, then resume from the sentence where you left off.
+![Python 3.10+ · Backend FastAPI · License MIT](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/badges.svg)
+
+Take a question in the middle of a presentation. Pausewick saves your place, zooms in on the chart and lets you resume at the sentence you left off.
 
 [pausewick.com](https://pausewick.com) · [Quick start](#quick-start) · [Chinese guide](README.zh-CN.md) · [Join Discord](https://discord.gg/6TPKEReJzC) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
 
-[![The presenter pauses for a question and resumes the talk from a saved bookmark.](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@fe63f45ee8e346a8703f056f95cc905227250ed3/overview.svg)](./overview.svg)
+![On slide 02 a question interrupts the talk. The presenter zooms in on bar B, answers, then resumes from a bookmark.](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/demo.gif)
 
-Control the script, images and answers on your computer while the audience sees a separate presentation window. The interface, demo and voice commands are in Chinese.
+[Demo · 7.3 s MP4](https://github.com/liaowu-alex/ip-presenter/blob/3d48c8b70510bb54b36a111dc90f178e2adbc0b6/demo.mp4) · [Video and screenshot ZIP](https://github.com/liaowu-alex/ip-presenter/archive/3d48c8b70510bb54b36a111dc90f178e2adbc0b6.zip)
+
+On slide 02, someone asks *Why this chart?* The presenter focuses on bar B and explains that the values are illustrative. This silent recording uses the built-in rule-based demo with captions.
+
+## Presenter workspace
+
+![The slide list is on the left. The chart, avatar and script are in the center. Reviewed knowledge cards appear on the right.](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/workspace.jpg)
+
+Pick a slide on the left, write the script below the preview and approve knowledge cards on the right. The audience can use a separate window. The interface is in Chinese and still shows the earlier name **IP Presenter**.
 
 ## Quick start
 

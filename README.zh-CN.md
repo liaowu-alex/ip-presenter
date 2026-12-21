@@ -1,12 +1,24 @@
 # Pausewick · 交互数字人演讲
 
-[pausewick.com](https://pausewick.com) · [English](README.md) · [Discord 交流群](https://discord.gg/6TPKEReJzC) · [反馈问题](https://github.com/liaowu-alex/ip-presenter/issues)
+![Python 3.10+ · Backend FastAPI · License MIT](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/badges.svg)
 
-运行在本机的中文交互演讲工作台。导入自己的图片、讲稿和审核过的知识卡，在演讲中提问、打断、调图，再从书签继续讲解。
+讲到一半，有人问起图表里的某根柱子。Pausewick 会记住讲到哪一句，放大相关区域，等你答完再从那一句继续。
 
-[![演讲中的提问、图表聚焦与书签恢复示意图](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@fe63f45ee8e346a8703f056f95cc905227250ed3/overview.svg)](./overview.svg)
+[pausewick.com](https://pausewick.com) · [快速开始](#快速开始) · [English](README.md) · [Discord 交流群](https://discord.gg/6TPKEReJzC) · [反馈问题](https://github.com/liaowu-alex/ip-presenter/issues)
 
-前端使用原生 JavaScript，后端使用 FastAPI。默认提供独立绘制的几何机器人和通用图表演示；不包含原作者的个人设计、人物素材、录音或项目资料。
+![演示第 2 页时提问，画面聚焦 B 区域，回答后从书签继续讲解。](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/demo.gif)
+
+[演示视频 · 7.3 秒 MP4](https://github.com/liaowu-alex/ip-presenter/blob/3d48c8b70510bb54b36a111dc90f178e2adbc0b6/demo.mp4) · [视频和截图 ZIP](https://github.com/liaowu-alex/ip-presenter/archive/3d48c8b70510bb54b36a111dc90f178e2adbc0b6.zip)
+
+这段无声录屏使用内置示例、规则回答和字幕预览。图表只演示交互，没有真实测量值。
+
+## 演讲工作台
+
+![左侧选择第 2 页，中间预览画面并编辑讲稿，右侧显示已审核的知识卡。](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/workspace.jpg)
+
+左边选页，中间写讲稿、标记重点区域，右边管理可用于回答的知识卡。截图里的 **IP Presenter** 是界面沿用的旧名称。
+
+前端使用原生 JavaScript，后端使用 FastAPI。公开示例包含几何机器人和通用图表。
 
 ## 功能
 
@@ -20,9 +32,16 @@
 
 ## 快速开始
 
-Pausewick 的仓库和项目目录仍使用 `ip-presenter`。
+启动工作台需要 Python 3.10 或更高版本。内置演示无需 API Key、麦克风或 Node.js。
 
-需要 Python 3.10+。Node.js 20+ 仅用于 JavaScript 测试；启动工作台不需要 npm 安装。
+先下载源码并进入项目目录。Pausewick 的仓库名仍是 `ip-presenter`。如果已下载源码，直接在含有 `requirements.txt` 的目录打开终端，跳过下面两行。
+
+```bash
+git clone https://github.com/liaowu-alex/ip-presenter.git
+cd ip-presenter
+```
+
+在 macOS 或 Linux 上，运行以下命令创建虚拟环境、安装依赖并启动服务。
 
 ```bash
 python3 -m venv .venv
@@ -31,9 +50,16 @@ python -m pip install -r requirements.txt
 python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765
 ```
 
-打开 <http://127.0.0.1:8765>。不接模型也可编辑项目、调图，或在设置中使用规则演示与字幕模式。macOS 可双击 `启动千问语音.command`，首次启动会联网安装 Python 依赖。
+在 Windows PowerShell 中，将上面创建和激活虚拟环境的两行换成以下命令，再执行安装依赖和启动服务的两行。Windows 尚未实际验证。
 
-Windows PowerShell 将前两行替换为 `py -m venv .venv` 与 `.venv\Scripts\Activate.ps1`。Windows 尚未实际验证。
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+打开 <http://127.0.0.1:8765>。在设置中选择规则演示和字幕模式，即可体验演讲与提问。
+
+macOS 也可以在下载源码后直接双击 [start.command](start.command)。脚本会在首次启动时联网安装 Python 依赖。
 
 ### 配置实时语音
 
@@ -57,6 +83,8 @@ Windows PowerShell 将前两行替换为 `py -m venv .venv` 与 `.venv\Scripts\A
 | `scripts/` | 启动、离线构建、发布内容检查 |
 | `tests/` | 不依赖原始素材的核心测试 |
 | `docs/` | 架构、素材导入、验证与发布说明 |
+
+运行以下命令前，请先激活虚拟环境，并安装 Node.js 20 或更高版本。
 
 ```bash
 python -m pip install -r requirements-dev.txt
