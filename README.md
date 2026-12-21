@@ -1,56 +1,61 @@
-# IP Presenter · 交互数字人演讲
+# IP Presenter
 
-运行在本机的中文交互演讲工作台。导入自己的图片、讲稿和审核过的知识卡，在演讲中提问、打断、调图，再从书签继续讲解。
+Run a presentation with an avatar that can take a question, zoom in on a chart, then return to the sentence where it left off.
 
-前端使用原生 JavaScript，后端使用 FastAPI。默认提供独立绘制的几何机器人和通用图表演示；不包含原作者的个人设计、人物素材、录音或项目资料。
+[Quick start](#quick-start) · [Chinese guide](README.zh-CN.md) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
 
-## 功能
+![The presenter pauses for a question and resumes the talk from a saved bookmark.](./overview.svg)
 
-- 按句播放讲稿，暂停与打断后保留主讲书签。
-- 图片缩放、区域聚焦、并排对比、独立观众窗口。
-- 问题队列、作者接管、依据审核知识卡回答。
-- 千问实时语音、可保存的音色选择、工具调用、输出音量驱动简单嘴部开合。
-- 项目编辑、浏览器保存、JSON 导入与导出。
+Control the script, images and answers on your computer while the audience sees a separate presentation window. The interface, demo and voice commands are in Chinese.
 
-这是研究原型，精确唇形同步、视频人物和模型实验不在本次公开范围。
+## Quick start
 
-## 快速开始
-
-需要 Python 3.10+。Node.js 20+ 仅用于 JavaScript 测试；启动工作台不需要 npm 安装。
+Use **Python 3.10+**. The built-in three-slide demo works without a model, API key or microphone.
 
 ```bash
+git clone https://github.com/liaowu-alex/ip-presenter.git
+cd ip-presenter
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m uvicorn backend.app:app --host 127.0.0.1 --port 8765
 ```
 
-打开 <http://127.0.0.1:8765>。不接模型也可编辑项目、调图，或在设置中使用规则演示与字幕模式。macOS 可双击 `启动千问语音.command`，首次启动会联网安装 Python 依赖。
+Open <http://127.0.0.1:8765>. Keep the server on the loopback address. This research prototype has no user accounts or access controls for a shared deployment.
 
-Windows PowerShell 将前两行替换为 `py -m venv .venv` 与 `.venv\Scripts\Activate.ps1`。Windows 尚未实际验证。
+On macOS, you can also double-click [start.command](start.command) after cloning. The first launch downloads Python dependencies. On Windows PowerShell, use `py -m venv .venv` and `.\.venv\Scripts\Activate.ps1` for the two environment steps. Windows is untested.
 
-### 配置实时语音
+### Try an interruption
 
-1. 选择“千问 · 实时语音”，点击“配置千问”。
-2. 填写自己的 API Key、Workspace ID 和对应地域，保存并检查连接。
-3. 验证通过后开启语音会话，允许浏览器使用麦克风。
-4. 可以说“开始汇报”“停一下”“继续汇报”或“我来回答”。
+The control names below are translated from Chinese.
 
-在“设置 → 千问音色”中选择声音，选择后自动保存在本机。默认 Tina，也可选择 Serena、Maia 或 Liora Mira；候选名称参照[官方音色列表](https://help.aliyun.com/zh/model-studio/omni-voice-list)。会话进行时暂不能更换音色，结束后选择新音色并重新开启即可。每次会话的汇报朗读与回答共用同一音色。
+1. In **Settings**, select **Rule-based demo** for answers and **Captions only** for playback.
+2. Open the text and queue panel under **Interaction**. Select slide **02**, press **Start**, then click the first suggested question, *Why this chart?*
+3. Watch the view zoom in on **B**. The presenter explains that the bars are examples with no real measurements.
+4. Press **Resume**. The bookmark restores the slide and restarts the interrupted sentence.
 
-默认模型见 `backend/qwen_realtime.py`，使用者需自行取得对应地域与模型权限。测试使用模拟接口，不表示云端账户或真人语音验收通过。
+## Prepare your own talk
 
-密钥保存在本机 `.runtime/qwen.json`，音色偏好单独保存在 `.runtime/qwen-voice.json`；两者都不进入 Git 或导出的项目文件。使用云端语音时，音频、审核后的文本资料与必要会话状态会发往提供方。详见 [安全说明](SECURITY.md)。
+- Import PNG, JPEG or WebP slides and an avatar. Write a script for each slide and mark regions to zoom into or compare side by side.
+- Add knowledge cards under **Content** and mark the ones you have reviewed. The presenter uses approved text and region names for Q&A. It cannot infer facts from the slide pixels.
+- Open the audience window, queue questions or take over to answer in person. The demo robot blinks and moves its mouth with the audio volume. Precise lip sync and video avatars are outside this release.
+- The browser saves your work locally. To switch browsers, export and import a JSON backup. Check for private images, scripts and cards before sharing it.
 
-## 目录与开发
+[Asset guide](docs/ASSETS.md) · [Architecture](docs/ARCHITECTURE.md)
 
-| 路径 | 用途 |
-| --- | --- |
-| `frontend/` | 工作台、演讲状态、音频播放与通用演示 |
-| `backend/` | 本地 API、实时语音会话、录制接口 |
-| `scripts/` | 启动、离线构建、发布内容检查 |
-| `tests/` | 不依赖原始素材的核心测试 |
-| `docs/` | 架构、素材导入、验证与发布说明 |
+## Optional live voice
+
+Select **Qwen Realtime** and open **Configure Qwen**. Enter your API key, workspace ID and corresponding region, then save and check the connection. Your account needs access to the [configured model](backend/qwen_realtime.py) in that region.
+
+Under **Settings**, pick a [voice](https://help.aliyun.com/zh/model-studio/omni-voice-list) for both narration and answers. Options include Tina (default), Serena, Maia and Liora Mira. End the session before switching voices.
+
+Start a voice session, allow microphone access and use the [Chinese commands](README.zh-CN.md) to start, pause, resume or take over. The automated tests simulate the provider. Test live audio and microphone echo on your own equipment before a talk.
+
+Cloud voice sends audio, reviewed text and session context to the provider. The backend saves credentials in `.runtime/qwen.json` and the voice preference in `.runtime/qwen-voice.json`. Both files stay out of Git and project exports. See [security notes](SECURITY.md).
+
+## Development
+
+The [browser app](frontend/) uses vanilla JavaScript and the [local API](backend/) uses FastAPI. For tests and the offline build, use Node.js 20+ and the activated Python environment.
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -60,20 +65,12 @@ python scripts/check_public_release.py
 npm run build
 ```
 
-构建生成 `直接预览.html`，可离线查看工作台；实时语音仍需本地后端。构建产物不提交到 Git。
+The [build script](scripts/build_preview.py) generates a standalone HTML preview in the repository root. Keep it out of Git. Live voice still needs the local backend.
 
-## 素材与公开范围
+[Tests](tests/) · [Validation notes](docs/VALIDATION.md) · [Changelog](CHANGELOG.md) · [Publishing guide](docs/PUBLISHING.md)
 
-通过界面上传自己的 PNG、JPEG、WebP，编辑讲稿和知识卡，再导出项目备份。见 [素材说明](docs/ASSETS.md) 和 [架构](docs/ARCHITECTURE.md)。
+## Contributing and licensing
 
-公开范围限于通用工作台代码和独立生成的示例。原作者的设计内容、IP 形象、图片、源文件、私人讲稿、历史实验页面与数据均不提供，也不属于本仓库的许可范围。
+[Contributions](CONTRIBUTING.md) are welcome. Keep credentials, recordings and private materials out of issues and pull requests.
 
-## 更新与维护
-
-近期变更见 [更新记录](CHANGELOG.md)，验证范围见 [验证记录](docs/VALIDATION.md)。维护现有仓库请参考 [同步与发布指南](docs/PUBLISHING.md)。
-
-## 贡献与许可
-
-欢迎提交修复和文档改进，参见 [贡献指南](CONTRIBUTING.md)。不要在 Issue 或 PR 中提交凭证、录音或私人素材。
-
-自有代码与通用演示采用 [MIT License](LICENSE)。第三方依赖保留其原有许可，参见 [第三方说明](THIRD_PARTY_NOTICES.md)。
+The [MIT license](LICENSE) covers the original code and generic demo. The author's private artwork, characters, source assets, scripts, recordings and experiments are excluded. Use materials you have permission to share. See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency licenses.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="380" viewBox="0 0 1120 380" role="img" aria-labelledby="title desc">
+<title id="title">Taking a question during a talk</title>
+<desc id="desc">Pause a demo slide, focus on region B, then pick up the same sentence.</desc>
+<rect x="0" y="0" width="1120" height="380" rx="12" fill="#101518" stroke="none" stroke-width="1" />
+<circle cx="46" cy="39" r="6" fill="#87c1ff"/>
+<text x="64" y="45" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="1.8" fill="#87c1ff" text-anchor="start" >IP PRESENTER</text>
+<text x="1078" y="46" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="500" letter-spacing="0" fill="#abb8b7" text-anchor="end" >Slide 02   /   An audience question</text>
+<path d="M40 72L1080 72" fill="none" stroke="#35413f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="40" y="96" width="461" height="248" rx="9" fill="#f6f5ec" stroke="none" stroke-width="1" />
+<text x="65" y="132" font-size="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="1.8" fill="#49555d" text-anchor="start" >DEMO CHART</text>
+<path d="M79 287L457 287" fill="none" stroke="#a2aba4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="99" y="243" width="83" height="44" rx="3" fill="#b9d757" stroke="none" stroke-width="1" />
+<text x="141" y="320" font-size="20" font-family="Arial" font-weight="700" letter-spacing="0" fill="#152738" text-anchor="middle" >A</text>
+<rect x="227" y="199" width="83" height="88" rx="3" fill="#76aaf2" stroke="none" stroke-width="1" />
+<text x="269" y="320" font-size="20" font-family="Arial" font-weight="700" letter-spacing="0" fill="#152738" text-anchor="middle" >B</text>
+<rect x="355" y="155" width="83" height="132" rx="3" fill="#c4c6bb" stroke="none" stroke-width="1" />
+<text x="397" y="320" font-size="20" font-family="Arial" font-weight="700" letter-spacing="0" fill="#152738" text-anchor="middle" >C</text>
+<rect x="211" y="180" width="115" height="151" rx="6" fill="none" stroke="#275e9e" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M546 121L546 308" fill="none" stroke="#51677c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="546" cy="121" r="9" fill="#8abaff"/>
+<text x="574" y="127" font-size="24" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="0" fill="#87c1ff" text-anchor="start" >Pause</text>
+<text x="574" y="159" font-size="24" font-family="Arial, Helvetica, sans-serif" font-weight="400" letter-spacing="0" fill="#f7f8f2" text-anchor="start" >“Why this chart?”</text>
+<circle cx="546" cy="210" r="9" fill="#8abaff"/>
+<text x="574" y="216" font-size="24" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="0" fill="#87c1ff" text-anchor="start" >Focus on B</text>
+<text x="574" y="248" font-size="24" font-family="Arial, Helvetica, sans-serif" font-weight="400" letter-spacing="0" fill="#f7f8f2" text-anchor="start" >The bars show sample values.</text>
+<circle cx="546" cy="299" r="9" fill="#c7fa7a"/>
+<text x="574" y="305" font-size="24" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="0" fill="#c4f86a" text-anchor="start" >Resume</text>
+<text x="574" y="337" font-size="24" font-family="Arial, Helvetica, sans-serif" font-weight="400" letter-spacing="0" fill="#f7f8f2" text-anchor="start" >Return to the bookmarked sentence.</text>
+</svg>
