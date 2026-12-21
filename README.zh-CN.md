@@ -1,6 +1,6 @@
-# IP Presenter · 交互数字人演讲
+# Pausewick · 交互数字人演讲
 
-[English](README.md) · [反馈问题](https://github.com/liaowu-alex/ip-presenter/issues)
+[pausewick.com](https://pausewick.com) · [English](README.md) · [Discord 交流群](https://discord.gg/6TPKEReJzC) · [反馈问题](https://github.com/liaowu-alex/ip-presenter/issues)
 
 运行在本机的中文交互演讲工作台。导入自己的图片、讲稿和审核过的知识卡，在演讲中提问、打断、调图，再从书签继续讲解。
 
@@ -19,6 +19,8 @@
 这是研究原型，精确唇形同步、视频人物和模型实验不在本次公开范围。
 
 ## 快速开始
+
+Pausewick 的仓库和项目目录仍使用 `ip-presenter`。
 
 需要 Python 3.10+。Node.js 20+ 仅用于 JavaScript 测试；启动工作台不需要 npm 安装。
 

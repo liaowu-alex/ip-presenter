@@ -1,14 +1,16 @@
-# IP Presenter
+# Pausewick
 
-Run a presentation with an avatar that can take a question, zoom in on a chart, then return to the sentence where it left off.
+Let people ask questions as you present. Your avatar can pause, zoom in on a chart, and answer. You can take over at any time, then resume from the sentence where you left off.
 
-[Quick start](#quick-start) · [Chinese guide](README.zh-CN.md) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
+[pausewick.com](https://pausewick.com) · [Quick start](#quick-start) · [Chinese guide](README.zh-CN.md) · [Join Discord](https://discord.gg/6TPKEReJzC) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
 
 ![The presenter pauses for a question and resumes the talk from a saved bookmark.](./overview.svg)
 
 Control the script, images and answers on your computer while the audience sees a separate presentation window. The interface, demo and voice commands are in Chinese.
 
 ## Quick start
+
+The Pausewick repository and project folder still use the name `ip-presenter`.
 
 Use **Python 3.10+**. The built-in three-slide demo works without a model, API key or microphone.
 
