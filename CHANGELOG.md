@@ -23,4 +23,4 @@
 - 提供 MIT 许可证、贡献与安全说明、发布检查和 GitHub Actions。
 - 核心测试：167 项 JavaScript、107 项 Python 通过。
 
-[首次源码提交](https://github.com/liaowu-boos/ip-presenter/commit/ca2cb6bb1692c316d63f947ae30e9e16c4e641ab) · [首次 CI 通过记录](https://github.com/liaowu-boos/ip-presenter/actions/runs/37950927944)
+[首次源码提交](https://github.com/liaowu-alex/ip-presenter/commit/ca2cb6bb1692c316d63f947ae30e9e16c4e641ab) · [首次 CI 通过记录](https://github.com/liaowu-alex/ip-presenter/actions/runs/37950927944)

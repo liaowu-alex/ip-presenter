@@ -1,6 +1,6 @@
 # 发布版验证记录
 
-验证日期：2026-10-09。环境：macOS、Python 3.13，使用本机已安装的 Python 依赖环境；未进行全新环境联网安装。GitHub Actions 已在首次公开提交上通过：[Core checks #1](https://github.com/liaowu-boos/ip-presenter/actions/runs/37950927944)。云端工作流使用 Ubuntu、Python 3.13、Node.js 22，联网安装开发依赖后执行内容检查、核心测试和构建。
+验证日期：2026-10-09。环境：macOS、Python 3.13，使用本机已安装的 Python 依赖环境；未进行全新环境联网安装。GitHub Actions 已在首次公开提交上通过：[Core checks #1](https://github.com/liaowu-alex/ip-presenter/actions/runs/37950927944)。云端工作流使用 Ubuntu、Python 3.13、Node.js 22，联网安装开发依赖后执行内容检查、核心测试和构建。
 
 - README 指定的 JavaScript 核心测试：167 项通过，0 跳过。
 - README 指定的 Python 核心测试：107 项通过。存在一项来自 Starlette / AnyIO 的弃用提示。
@@ -24,4 +24,4 @@
 - 公开内容检查通过，离线 HTML 构建通过。
 - 浏览器实际切换音色，确认保存反馈、声音标签及刷新后恢复选择；没有控制台错误。测试使用隔离的临时偏好文件。
 - 未调用真实云端语音，没有新增麦克风或账户模型权限验收；提供方交互使用模拟连接。
-- 本提交的云端检查结果见仓库 [Actions](https://github.com/liaowu-boos/ip-presenter/actions)。
+- 本提交的云端检查结果见仓库 [Actions](https://github.com/liaowu-alex/ip-presenter/actions)。
