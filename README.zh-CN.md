@@ -1,20 +1,20 @@
-# Pausewick · 交互数字人演讲
+# Pausewick 交互式数字人演讲
 
-![Python 3.10+ · Backend FastAPI · License MIT](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/badges.svg)
+[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@d6117995dfa10aab8b17aca0548f9e6d8f0292cd/lang-en.svg)](README.md#pausewick "Switch to English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@d6117995dfa10aab8b17aca0548f9e6d8f0292cd/lang-zh-active.svg)](#pausewick-交互式数字人演讲 "简体中文") &nbsp; ![Python 3.10+ · 后端 FastAPI · 许可 MIT](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@d6117995dfa10aab8b17aca0548f9e6d8f0292cd/badges.zh-CN.svg)
 
 讲到一半，有人问起图表里的某根柱子。Pausewick 会记住讲到哪一句，放大相关区域，等你答完再从那一句继续。
 
-[pausewick.com](https://pausewick.com) · [快速开始](#快速开始) · [English](README.md) · [Discord 交流群](https://discord.gg/6TPKEReJzC) · [反馈问题](https://github.com/liaowu-alex/ip-presenter/issues)
+[pausewick.com](https://pausewick.com) · [快速开始](#快速开始) · [Discord 交流群](https://discord.gg/6TPKEReJzC) · [反馈问题](https://github.com/liaowu-alex/ip-presenter/issues)
 
-![演示第 2 页时提问，画面聚焦 B 区域，回答后从书签继续讲解。](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/demo.gif)
+![讲解第 2 页时，Pausewick 放大 B 区域回答提问，随后从书签处继续讲解。](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@d6117995dfa10aab8b17aca0548f9e6d8f0292cd/demo.zh-CN.gif)
 
-[演示视频 · 7.3 秒 MP4](https://github.com/liaowu-alex/ip-presenter/blob/3d48c8b70510bb54b36a111dc90f178e2adbc0b6/demo.mp4) · [视频和截图 ZIP](https://github.com/liaowu-alex/ip-presenter/archive/3d48c8b70510bb54b36a111dc90f178e2adbc0b6.zip)
+[演示视频 · 7.3 秒 MP4](https://github.com/liaowu-alex/ip-presenter/blob/d6117995dfa10aab8b17aca0548f9e6d8f0292cd/demo.zh-CN.mp4) · [视频和截图 ZIP](https://github.com/liaowu-alex/ip-presenter/archive/d6117995dfa10aab8b17aca0548f9e6d8f0292cd.zip)
 
 这段无声录屏使用内置示例、规则回答和字幕预览。图表只演示交互，没有真实测量值。
 
 ## 演讲工作台
 
-![左侧选择第 2 页，中间预览画面并编辑讲稿，右侧显示已审核的知识卡。](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/workspace.jpg)
+![左侧选择第 2 页，中间预览画面并编辑讲稿，右侧显示已审核的知识卡。](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@d6117995dfa10aab8b17aca0548f9e6d8f0292cd/workspace.zh-CN.jpg)
 
 左边选页，中间写讲稿、标记重点区域，右边管理可用于回答的知识卡。截图里的 **IP Presenter** 是界面沿用的旧名称。
 

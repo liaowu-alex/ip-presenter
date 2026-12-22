@@ -1,10 +1,10 @@
 # Pausewick
 
-![Python 3.10+ · Backend FastAPI · License MIT](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/badges.svg)
+[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@d6117995dfa10aab8b17aca0548f9e6d8f0292cd/lang-en-active.svg)](#pausewick "English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@d6117995dfa10aab8b17aca0548f9e6d8f0292cd/lang-zh.svg)](README.zh-CN.md#pausewick-交互式数字人演讲 "切换到简体中文") &nbsp; ![Python 3.10+ · Backend FastAPI · License MIT](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/badges.svg)
 
 Take a question in the middle of a presentation. Pausewick saves your place, zooms in on the chart and lets you resume at the sentence you left off.
 
-[pausewick.com](https://pausewick.com) · [Quick start](#quick-start) · [Chinese guide](README.zh-CN.md) · [Join Discord](https://discord.gg/6TPKEReJzC) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
+[pausewick.com](https://pausewick.com) · [Quick start](#quick-start) · [Join Discord](https://discord.gg/6TPKEReJzC) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
 
 ![On slide 02 a question interrupts the talk. The presenter zooms in on bar B, answers, then resumes from a bookmark.](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/demo.gif)
 
