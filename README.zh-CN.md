@@ -4,7 +4,10 @@
 
 讲到一半，有人问起图表里的某根柱子。Pausewick 会记住讲到哪一句，放大相关区域，等你答完再从那一句继续。
 
-[pausewick.com](https://pausewick.com) · [快速开始](#快速开始) · [Discord 交流群](https://discord.gg/6TPKEReJzC) · [反馈问题](https://github.com/liaowu-alex/ip-presenter/issues)
+**产品官网** · [pausewick.com](https://pausewick.com)<br>
+**[加入 Discord 交流群](https://discord.gg/6TPKEReJzC)** · 在 `#ip-presenter` 频道交流演讲技巧和现场问答经验。
+
+[快速开始](#快速开始) · [反馈问题](https://github.com/liaowu-alex/ip-presenter/issues)
 
 ![讲解第 2 页时，Pausewick 放大 B 区域回答提问，随后从书签处继续讲解。](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@d6117995dfa10aab8b17aca0548f9e6d8f0292cd/demo.zh-CN.gif)
 

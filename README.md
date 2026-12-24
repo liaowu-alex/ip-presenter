@@ -4,7 +4,10 @@
 
 Take a question in the middle of a presentation. Pausewick saves your place, zooms in on the chart and lets you resume at the sentence you left off.
 
-[pausewick.com](https://pausewick.com) · [Quick start](#quick-start) · [Join Discord](https://discord.gg/6TPKEReJzC) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
+**Product website** · [pausewick.com](https://pausewick.com)<br>
+**[Join the Discord community](https://discord.gg/6TPKEReJzC)** · Discuss live Q&A and share presentation tips in `#ip-presenter`.
+
+[Quick start](#quick-start) · [Report an issue](https://github.com/liaowu-alex/ip-presenter/issues)
 
 ![On slide 02 a question interrupts the talk. The presenter zooms in on bar B, answers, then resumes from a bookmark.](https://cdn.jsdelivr.net/gh/liaowu-alex/ip-presenter@3d48c8b70510bb54b36a111dc90f178e2adbc0b6/demo.gif)
 
